@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Минималистичный дашборд валют</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="title">Курсы валют — Дашборд</div>
+      <div class="controls">
+        <button id="refreshBtn" title="Обновить сейчас">⟳ Обновить</button>
+        <div class="small">Последнее: <span id="lastUpdate">—</span></div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- Карточки популярных валют -->
+      <section class="cards" id="cards">
+        <!-- карточки заполняются скриптом -->
+      </section>
+
+      <!-- Конвертер -->
+      <section class="card converter">
+        <h3>Конвертер</h3>
+        <div class="row">
+          <input id="amount" type="number" min="0" step="any" value="1" />
+          <select id="fromCur"></select>
+          <button id="swap">⇄</button>
+          <select id="toCur"></select>
+        </div>
+        <div class="row">
+          <button id="convertBtn">Конвертировать</button>
+          <div class="result" id="result">—</div>
+        </div>
+        <small class="hint">Нажми convert или Enter в поле суммы</small>
+      </section>
+
+      <!-- Графики истории -->
+      <section class="card charts">
+        <h3>Графики (последние значения)</h3>
+        <canvas id="chartMain" height="160"></canvas>
+        <div class="legend small" id="legend"></div>
+      </section>
+
+      <!-- Настройки -->
+      <section class="card settings">
+        <h3>Настройки</h3>
+        <label>
+          Базовая валюта для карточек:
+          <select id="cardBase"></select>
+        </label>
+        <label>
+          Частота авто-обновления:
+          <select id="intervalSelect">
+            <option value="600000">10 минут</option>
+            <option value="300000">5 минут</option>
+            <option value="0">Откл.</option>
+          </select>
+        </label>
+        <div class="small">API: <a href="https://www.cbr-xml-daily.ru/daily_json.js" target="_blank" rel="noreferrer">cbr-xml-daily</a></div>
+      </section>
+    </main>
+
+    <footer class="foot small">
+      Минималистичный дашборд — данные ЦБ РФ · Кэширование в localStorage · Лимит запросов API учитывается
+    </footer>
+  </div>
+
+  <script src="JS/script.js"></script>
+</body>
+</html>
